@@ -1,0 +1,26 @@
+# Environment Variables Template
+# Copy this file to .env and update with your actual values
+
+# Email Configuration (Required for email notifications)
+EMAIL_USER=your-email@gmail.com
+EMAIL_PASS=your-app-password
+
+# Server Configuration
+PORT=6000
+
+# Development Mode (Optional)
+NODE_ENV=development
+
+# Instructions:
+# 1. Copy this file to .env
+# 2. Replace 'your-email@gmail.com' with your actual Gmail address
+# 3. Replace 'your-app-password' with your Gmail App Password
+# 4. Adjust PORT if needed (default is 6000)
+# 5. Set NODE_ENV=production for production deployment
+
+# Gmail App Password Setup:
+# 1. Enable 2-factor authentication on your Gmail account
+# 2. Go to Google Account settings > Security > 2-Step Verification
+# 3. Click "App passwords" and generate a new app password for "Mail"
+# 4. Use this 16-character password as EMAIL_PASS
+

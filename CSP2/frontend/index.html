@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clean Water & Hygiene Survey</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#0077a3">
+  <meta name="description" content="Clean Water & Hygiene Survey">
+  <style>
+    /* Fallback if CSS fails to load */
+    .hidden{display:none}
+  </style>
+  </head>
+<body>
+  <!-- Page 1: Welcome -->
+  <div id="welcomePage" class="page">
+    <h1 class="title">Clean Water & Hygiene Survey</h1>
+    <p class="subtitle" data-i18n="welcomeSubtitle">
+      Please select your preferred language to begin.<br>
+      దయచేసి మీరు మొదలుపెట్టడానికి భాషను ఎంచుకోండి.
+    </p>
+    <label for="languageSelectStart" class="label" data-i18n="selectLanguageLabel"><b>Select Language / భాషను ఎంచుకోండి:</b></label>
+    <select id="languageSelectStart" class="input">
+      <option value="en">English</option>
+      <option value="te">తెలుగు</option>
+    </select>
+    <button id="startBtn" class="button primary" onclick="startSurvey()" data-i18n="startButton">Start Survey / సర్వే ప్రారంభించండి</button>
+  </div>
+
+  <!-- Page 2: User Info -->
+  <div id="userInfoPage" class="page hidden">
+    <h2 class="title" data-i18n="userInfoTitle">User Information</h2>
+    <form id="userInfoForm">
+      <label class="label" data-i18n="nameLabel">Name</label>
+      <input class="input" type="text" name="userName" required>
+
+      <label class="label" data-i18n="ageLabel">Age</label>
+      <input class="input" type="number" name="age" min="1" max="120" required>
+
+      <label class="label" data-i18n="genderLabel">Gender</label>
+      <select class="input" name="gender" required>
+        <option value="Male" data-i18n="genderMale">Male</option>
+        <option value="Female" data-i18n="genderFemale">Female</option>
+        <option value="Other" data-i18n="genderOther">Other</option>
+      </select>
+
+      <label class="label" data-i18n="emailLabel">Email (optional)</label>
+      <input class="input" type="email" name="email" placeholder="name@example.com">
+
+      <div class="gps-row">
+        <div>
+          <span class="label" data-i18n="gpsLabel">GPS Location</span>
+          <div id="gpsStatus" class="gps-status" data-i18n="gpsFetching">Fetching location…</div>
+        </div>
+        <button type="button" class="button" id="refreshGpsBtn" data-i18n="refreshGps">Refresh GPS</button>
+      </div>
+
+      <label class="label" data-i18n="photoLabel">Upload Photo</label>
+      <input class="input" type="file" name="photo" id="photoUpload" accept="image/*" capture="environment">
+
+      <div class="nav-row">
+        <button type="button" class="button" id="backToWelcome" onclick="goBackToWelcome()" data-i18n="back">Back</button>
+        <button type="button" class="button primary" onclick="goToSurvey()" data-i18n="next">Next</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Page 3: Survey Questions -->
+  <div id="surveyPage" class="page hidden">
+    <h2 class="title" data-i18n="surveyTitle">Survey Questions</h2>
+    <form id="surveyForm">
+      <div class="q">
+        <label class="label" data-i18n="q1">1. Do you have access to clean drinking water?</label>
+        <div class="options">
+          <label><input type="radio" name="accessWater" value="Yes" required> <span data-i18n="yes">Yes</span></label>
+          <label><input type="radio" name="accessWater" value="No"> <span data-i18n="no">No</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="label" data-i18n="q2">2. What is your main source of water?</label>
+        <select class="input" name="sourceWater" required>
+          <option value="Piped" data-i18n="sourcePiped">Piped</option>
+          <option value="Borewell" data-i18n="sourceBorewell">Borewell</option>
+          <option value="Handpump" data-i18n="sourceHandpump">Handpump</option>
+          <option value="Tanker" data-i18n="sourceTanker">Tanker</option>
+          <option value="Other" data-i18n="sourceOther">Other</option>
+        </select>
+      </div>
+
+      <div class="q">
+        <label class="label" data-i18n="q3">3. Do you treat water before drinking?</label>
+        <div class="options">
+          <label><input type="radio" name="treatWater" value="Yes" required> <span data-i18n="yes">Yes</span></label>
+          <label><input type="radio" name="treatWater" value="No"> <span data-i18n="no">No</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="label" data-i18n="q4">4. Do you have access to a toilet facility?</label>
+        <div class="options">
+          <label><input type="radio" name="toiletAccess" value="Yes" required> <span data-i18n="yes">Yes</span></label>
+          <label><input type="radio" name="toiletAccess" value="No"> <span data-i18n="no">No</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="label" data-i18n="q5">5. Do you wash your hands with soap regularly?</label>
+        <div class="options">
+          <label><input type="radio" name="handwashing" value="Yes" required> <span data-i18n="yes">Yes</span></label>
+          <label><input type="radio" name="handwashing" value="No"> <span data-i18n="no">No</span></label>
+        </div>
+      </div>
+
+      <div class="q">
+        <label class="label" data-i18n="q6">6. Have you faced any water-related illnesses?</label>
+        <input class="input" type="text" name="illness" placeholder="e.g., Diarrhea">
+      </div>
+
+      <div class="q">
+        <label class="label" data-i18n="q7">7. What challenges do you face in accessing clean water?</label>
+        <textarea class="input" name="challenges" rows="3" placeholder=""></textarea>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" class="button" onclick="backToUserInfo()" data-i18n="back">Back</button>
+        <button type="submit" class="button primary" data-i18n="submit">Submit</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Page 4: Thank You -->
+  <div id="thankYouPage" class="page hidden">
+    <h2 class="title" data-i18n="thankYouTitle">✅ Thank you for completing the survey!</h2>
+    <p class="subtitle" data-i18n="thankYouText">Your response has been recorded.</p>
+    <button class="button" onclick="goHome()" data-i18n="goHome">Go Home</button>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
